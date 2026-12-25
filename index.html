@@ -1,6 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="christmas" data-font="serif" data-stage="box" data-box="locked" data-env="sealed" data-flipped="false" data-tree-lit="false" data-reader-only="false">
+<html lang="zh-Hant" data-theme="christmas" data-font="serif" data-stage="box" data-box="locked" data-env="sealed" data-flipped="false" data-tree-lit="false" data-reader-only="true">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -2235,7 +2234,7 @@
           </svg>
           <span>鈴噹聲</span>
         </button>
-        <button type="button" class="pill-btn" id="btn-music" aria-pressed="true" title="播放聖誕音樂，再按一次停止">
+        <button type="button" class="pill-btn" id="btn-music" aria-pressed="false" title="播放聖誕音樂，再按一次停止">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 18V5l12-2v13"></path>
             <circle cx="6" cy="18" r="3"></circle>
@@ -2390,7 +2389,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Embedded Card Configuration -->
-  <script type="application/json" id="ecard-data">{"theme":"christmas","font":"serif","passcode":"1225","hint":"小提示：聖誕節日期 1225","recipient":"親愛的朋友","title":"暖冬聖誕","eyebrow":"Merry Christmas · 2026","subtitle":"Warm Wishes Under the Twinkling Lights","message":"叮叮噹，聖誕快樂！\n\n願聖誕樹上的每一盞星光，\n都替你照亮寒冬裡最溫暖的角落。\n\n謝謝你這一年來的陪伴與照顧，\n無論我們距離多遠，\n都想把這份藏在禮盒與信封裡的祝福送給你。\n\n願新的一年平安喜樂、心想事成，\n每個平凡的日子，都有值得微笑的驚喜。","sender":"你的朋友","date":"2026.12.25","readerOnly":false}</script>
+  <script type="application/json" id="ecard-data">{"theme":"christmas","font":"serif","passcode":"1225","hint":"小提示：聖誕節日期 1225","recipient":"親愛的朋友","title":"暖冬聖誕","eyebrow":"Merry Christmas · 2026","subtitle":"Warm Wishes Under the Twinkling Lights","message":"叮叮噹，聖誕快樂！\n\n願聖誕樹上的每一盞星光，\n都替你照亮寒冬裡最溫暖的角落。\n\n謝謝你這一年來的陪伴與照顧，\n無論我們距離多遠，\n都想把這份藏在禮盒與信封裡的祝福送給你。\n\n願新的一年平安喜樂、心想事成，\n每個平凡的日子，都有值得微笑的驚喜。","sender":"你的朋友","date":"2026.12.25","readerOnly":true}</script>
 
   <script>
     (function () {
@@ -2644,7 +2643,7 @@
 
       var state = loadInitialConfig();
       /* Remember the sound switch and volume in this browser (optional; works without storage). */
-      var SOUND_SETTINGS_KEY = "ecard-sound-settings-v2";
+      var SOUND_SETTINGS_KEY = "ecard-sound-settings";
       function loadSoundSettings() {
         try {
           var raw = window.localStorage.getItem(SOUND_SETTINGS_KEY);
@@ -2657,7 +2656,7 @@
       var soundEnabled = savedSound.sound !== false;
       var bellStyle = savedSound.bellStyle === "sleigh" ? "sleigh" : "song";
       /* Music and bell are mutually exclusive: turning one on turns the other off */
-      var musicOn = savedSound.music !== false;
+      var musicOn = savedSound.music === true;
       var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       /* The in-page switch overrides the system setting once the viewer has chosen */
       if (typeof savedSound.reduceMotion === "boolean") prefersReducedMotion = savedSound.reduceMotion;
@@ -2864,7 +2863,7 @@
         }
         notes.forEach(function (n) {
           var freq = n[0], t = n[1], decay = n[2];
-          [[freq, 0.1, decay], [freq * 2.76, 0.03, decay * 0.67]].forEach(function (p) {
+          [[freq, 0.16, decay], [freq * 2.76, 0.05, decay * 0.67]].forEach(function (p) {
             var osc = ctx.createOscillator();
             var g = ctx.createGain();
             osc.type = "sine";
@@ -3855,5 +3854,3 @@
   </script>
 </body>
 </html>
-
-</body></html>
